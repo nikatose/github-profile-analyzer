@@ -43,11 +43,18 @@ Then run:
 
 python -m src.main
 
+The command makes live requests to the GitHub API and
+writes `github_report.json` to the current directory.
+
 ## Tests
 
 Run:
 
 python -m unittest discover -s tests -v
+
+The automated test suite uses mocked API responses,
+so it does not depend on network access or GitHub API
+rate limits.
 
 ## Limitations
 
