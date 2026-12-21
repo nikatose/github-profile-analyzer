@@ -9,6 +9,7 @@ A Python tool for analyzing public GitHub profiles and repository statistics.
 - Calculate total repository stars
 - Calculate total forks
 - Calculate average stars per repository
+- Show programming language statistics
 - Identify top repositories
 - Export analysis results to JSON
 - Automated unit tests with GitHub Actions

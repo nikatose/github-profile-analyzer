@@ -45,10 +45,21 @@ class TestProfileAnalyzer(unittest.TestCase):
             "project-two"
         )
 
+    def test_language_statistics(self):
+        result = analyze_profile(self.user, self.repositories)
+        self.assertEqual(
+            result["language_statistics"],
+            {
+                "Python": 1,
+                "JavaScript": 1
+            }
+        )
+
     def test_empty_repositories(self):
         result = analyze_profile(self.user, [])
         self.assertEqual(result["total_stars"], 0)
         self.assertEqual(result["average_stars"], 0)
+        self.assertEqual(result["language_statistics"], {})
 
 
 if __name__ == "__main__":

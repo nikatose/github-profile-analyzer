@@ -16,6 +16,16 @@ def analyze_profile(user, repositories):
         if repositories else 0
     )
 
+    language_counts = {}
+    for repo in repositories:
+        language = repo.get("language")
+        if language:
+            language_counts[language] = language_counts.get(language, 0) + 1
+
+    language_statistics = dict(
+        sorted(language_counts.items(), key=lambda item: item[1], reverse=True)
+    )
+
     top_repositories = sorted(
         repositories,
         key=lambda repo: repo.get("stargazers_count", 0),
@@ -28,6 +38,7 @@ def analyze_profile(user, repositories):
         "total_stars": total_stars,
         "total_forks": total_forks,
         "average_stars": round(average_stars, 2),
+        "language_statistics": language_statistics,
         "top_repositories": [
             {
                 "name": repo.get("name", ""),
