@@ -23,5 +23,5 @@ jobs:
 
       - name: Run profile analyzer
         env:
-          GITHUB_USERNAME: octocat
+          GITHUB_USERNAME: nikatose
         run: python -m src.main
